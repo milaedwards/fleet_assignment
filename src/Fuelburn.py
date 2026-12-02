@@ -12,17 +12,19 @@ multipliers = [0.8, 0.9, 1.0, 1.1, 1.2]
 
 
 def make_row(res, changed, m):
+    ok = res["status"] == "optimal"
     row = {"changed_type": changed,
            "burn_mult": m,
+           "status": res["status"],
            "cost": res["cost"],
            "baseline_cost": res["baseline_cost"],
-           "saving_vs_current": -res["cost_vs_current"],
+           "saving_vs_current": -res["cost_vs_current"] if ok else None,
            "co2_kg": res["co2_kg"],
            "baseline_co2_kg": res["baseline_co2_kg"]}
     for k in BASE["K"]:
-        row["trips_" + k] = sum(n for (r, kk), n in res["assignment"].items() if kk == k)
+        row["trips_" + k] = (sum(n for (r, kk), n in res["assignment"].items() if kk == k)
+                             if ok else None)
     return row
-
 
 rows = []
 
