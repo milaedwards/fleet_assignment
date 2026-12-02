@@ -21,7 +21,7 @@ for k in BASE["K"]:
         if count < 0:
             continue
 
-        res = run_scenario(fleet={k: count}, co2_cut=-1)
+        res = run_scenario(fleet={k: count}, co2_cut=0)
         rows.append({"aircraft": k, "fleet_change": change,
                      "fleet_count": count, "status": res["status"],
                      "cost": res["cost"], "co2_kg": res["co2_kg"]})

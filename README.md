@@ -4,7 +4,7 @@ then sweeps the required CO2 reduction (alpha) from 0% to 3%.
 
 ### Setup
 
-Need Python 3.9 or newer.
+Need Python 3.10 or newer.
 
 **Mac / Linux**
 ```

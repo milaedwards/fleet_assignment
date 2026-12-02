@@ -3,6 +3,10 @@
 import gurobipy as gp
 from gurobipy import GRB
 
+# Relative optimality gap: stop once the solution is proven within 0.001% of optimal (about $40/day).
+# Gurobi's default (0.01%, about $400/day) is loose enough to make sensitivity results look non-monotonic.
+MIP_GAP = 1e-5
+
 
 def solve(p, alpha, buffer=1.1):
     R, K = p["R"], p["K"]
@@ -10,6 +14,7 @@ def solve(p, alpha, buffer=1.1):
     m.Params.OutputFlag = 0
     m.Params.DualReductions = 0
     m.Params.Seed = 0
+    m.Params.MIPGap = MIP_GAP
 
     # Decision variable: x[r,k] = number of round trips on route r by aircraft type k
     x = m.addVars(R, K, vtype=GRB.INTEGER, lb=0, name="x")

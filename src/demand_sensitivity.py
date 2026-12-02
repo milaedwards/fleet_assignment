@@ -17,7 +17,7 @@ pd.options.display.float_format = "{:,.4f}".format
 # Demand multiplier
 rows = []
 for mult in multipliers:
-    res = run_scenario(demand_mult=mult, co2_cut=-1)
+    res = run_scenario(demand_mult=mult, co2_cut=0)
     rows.append({"demand_mult": mult, "status": res["status"],
                  "cost": res["cost"], "co2_kg": res["co2_kg"]})
 
@@ -45,7 +45,7 @@ for mult in spikes:
     p["D"] = dict(BASE["D"])
     p["D"][route] = BASE["D"][route] * mult
 
-    m, x = solve(p, -1)
+    m, x = solve(p, 0)
 
     if m.SolCount == 0:
         rows.append({"route": route, "demand_spike": mult,

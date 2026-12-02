@@ -1,3 +1,4 @@
+# Nora
 
 from pathlib import Path
 import pandas as pd
@@ -13,7 +14,7 @@ multipliers = [0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3]
 rows = []
 
 for mult in multipliers:
-    res = run_scenario(nonfuel_mult=mult, co2_cut=-1)
+    res = run_scenario(nonfuel_mult=mult, co2_cut=0)
     rows.append({
         "nonfuel_mult": mult,
         "status": res["status"],
