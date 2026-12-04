@@ -55,21 +55,16 @@ actual = [sum(p["T"][r, k] * p["x0"][r, k] for r in R) for k in K]
 optimized = [hours_alpha0[k] for k in K]
 cap = [1.1 * p["N"][k] * p["U"][k] for k in K]
 
-fig, ax = plt.subplots(figsize=(6.5, 3.2))
 pos = range(len(K))
 w = 0.36
-ax.bar([i - w / 2 for i in pos], actual, w, color="#9AA5B1", label="Actual schedule (Nov 26)")
-ax.bar([i + w / 2 for i in pos], optimized, w, color="#2E5E8C", label="Optimized (α = 0)")
+plt.bar([i - w / 2 for i in pos], actual, w, label="Actual schedule (Nov 26)")
+plt.bar([i + w / 2 for i in pos], optimized, w, label="Optimized (alpha = 0)")
 for i in pos:
-    ax.hlines(cap[i], i - 0.45, i + 0.45, colors="black", linestyles="--", lw=1)
-    if optimized[i] >= cap[i] - 0.5:
-        ax.text(i + w / 2, optimized[i] + 8, "at cap", ha="center", fontsize=8, color="#2E5E8C")
-ax.plot([], [], "k--", lw=1, label="Available hours (cap)")
-ax.set_xticks(list(pos), K)
-ax.set_ylabel("Block hours flown")
-ax.spines[["top", "right"]].set_visible(False)
-ax.legend(frameon=False, fontsize=8.5, loc="upper right")
-plt.tight_layout()
-plt.savefig(fig_dir / "hours_by_type.png", dpi=220)
+    plt.hlines(cap[i], i - 0.45, i + 0.45, colors="black", linestyles="--", lw=1)
+plt.plot([], [], "k--", lw=1, label="Available hours")
+plt.xticks(list(pos), K)
+plt.ylabel("Block hours flown")
+plt.legend()
+plt.savefig(fig_dir / "hours_by_type.png", dpi=200)
 plt.close()
 print(f"Saved {fig_dir / 'hours_by_type.png'}")
