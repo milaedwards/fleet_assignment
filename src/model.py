@@ -27,8 +27,10 @@ def solve(p, alpha, buffer=1.1):
         m.addConstr(gp.quicksum(x[r, k] for k in K) == p["n"][r])
 
     # CO2 emissions limit: optimized aircraft assignments must produce less CO2 than current assignments
-    m.addConstr(gp.quicksum(p["E"][r, k] * x[r, k] for r in R for k in K)
-                <= (1 - alpha) * p["E_base"])
+    # (alpha=None removes the limit, used only as a benchmark)
+    if alpha is not None:
+        m.addConstr(gp.quicksum(p["E"][r, k] * x[r, k] for r in R for k in K)
+                    <= (1 - alpha) * p["E_base"], name="co2")
 
     # The aircraft assigned to each route must have enough seats to accommodate demand
     for r in R:
@@ -42,7 +44,7 @@ def solve(p, alpha, buffer=1.1):
 
     # Total flying hours of an aircraft cannot be larger than total hours available
     for k in K:
-        m.addConstr(gp.quicksum(p["T"][r, k] * x[r, k] for r in R) <= buffer * p["N"][k] * p["U"][k])
+        m.addConstr(gp.quicksum(p["T"][r, k] * x[r, k] for r in R) <= buffer * p["N"][k] * p["U"][k], name=f"hours[{k}]")
 
     m.optimize()
     return m, x
